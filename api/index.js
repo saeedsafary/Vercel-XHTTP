@@ -17,7 +17,7 @@ const STRIP_HEADERS = new Set([
   "x-forwarded-proto",
   "x-forwarded-port",
 ]);
-
+//in prozhe shakhsie
 export default async function handler(req) {
   if (!TARGET_BASE) {
     return new Response("Misconfigured: TARGET_DOMAIN is not set", { status: 500 });
@@ -27,7 +27,7 @@ export default async function handler(req) {
     const pathStart = req.url.indexOf("/", 8);
     const targetUrl =
       pathStart === -1 ? TARGET_BASE + "/" : TARGET_BASE + req.url.slice(pathStart);
-
+//in prozhe shakhsie bazam
     const out = new Headers();
     let clientIp = null;
     for (const [k, v] of req.headers) {
@@ -44,7 +44,7 @@ export default async function handler(req) {
       out.set(k, v);
     }
     if (clientIp) out.set("x-forwarded-for", clientIp);
-
+/* in prozhe shakhsie bazam bazam*/
     const method = req.method;
     const hasBody = method !== "GET" && method !== "HEAD";
 
